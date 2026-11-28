@@ -17,12 +17,12 @@ export function Window({ windowName, color }) {
 
   return (
     <Draggable
-      className={`hover-lift p-5 bg-primary rounded-9 d-flex align-items-center justify-content-center flex-column ${type} bg-gradient show-entry shadow`}
+      className={`hover-lift p-5 bg-primary rounded-9 d-flex align-items-center justify-content-center flex-column ${type} bg-gradient show-entry shadow w-50 h-25`}
     >
-      <div className="handle">
-        <h4 className="fg-black rounded-pill p-3">{windowName}</h4>
+      <div className="d-flex align-items-center shadow-none handle fixed-top m-5 hover-lift">
+        <h4 className="rounded-pill fg-black fw-semibold p-4 show-entry-text">{windowName}</h4>
       </div>
-      <HtmlRenderer htmlString={htmlString} />
+      Conteudo do App
     </Draggable>
   );
 }

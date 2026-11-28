@@ -13,7 +13,7 @@ export function Header() {
     setIsOpen(true);
   }
   return (
-    <header className="navbar navbar-expand bg-transparent px-3 py-2 z-3 show-entry">
+    <header className="navbar navbar-expand bg-transparent px-3 py-2 z-3 show-entry clipped-glass">
       <div className="container-fluid">
         <Title title="studa." size="h1" fs="fs-6"/>
         

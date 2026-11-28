@@ -64,6 +64,7 @@ export function Draggable({ children, className = "" }) {
           userSelect: "none",
           touchAction: "none", 
           zIndex,
+          resize: "both"
         }}
       >
         {children}
