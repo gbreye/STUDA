@@ -46,7 +46,7 @@ export function MainShell() {
       className="hover-lift"
     >
       <IndexProvider>
-        <Window windowName={"Notas"}></Window>
+        <Window windowName={"Notas"} color={"Blue"}></Window>
       <Window windowName={"Calculadora"}></Window>
       </IndexProvider>
     </div>

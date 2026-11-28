@@ -6,17 +6,21 @@
 
   --bs-body-color: #ffffff;        /* texto geral */
   --bs-heading-color: #ffffff;     /* títulos (h1-h6) */
-  --bs-link-color: #F54927;        /* links */
+  --bs-link-color: #F54927;
+  
+  --bs-bg-blue: #00b9e7;/* links */
 }
 
 html, body {
   overflow: hidden;
 }
 
+.bg-blue {
+  background-color: #00b9e7 !important;
+}
+
 .dot-grid {
   position: relative;
-  --x: -999px;
-  --y: -999px;
   background-image: radial-gradient(#9ca3af3d 1px, transparent 1px);
   background-size: 20px 20px;
 }

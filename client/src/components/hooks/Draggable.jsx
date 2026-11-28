@@ -1,56 +1,70 @@
+
 import { useState } from "react";
 import { useIndex } from "../context/IndexContext";
-import { useZoom, ZoomProvider } from "../context/ZoomContext";
+import { useZoom } from "../context/ZoomContext";
 
-export function Draggable({children}) {
-  //esse hook serve pra criar elementos arrastaveis
-  const {zoom, setZoom} = useZoom();
-  const {index, grabbing, setGrabbing, focus, setFocus} = useIndex();
-  const defaultIndex = 0;
+export function Draggable({ children, className = "" }) {
+  const { zoom } = useZoom();
+  const { index, grabbing, setGrabbing, focus, setFocus } = useIndex();
+
   const [isGrabbingMe, setGrabbingMe] = useState(false);
+  const [zIndex, setZIndex] = useState(0);
   const [pos, setPos] = useState(() => ({
     x: window.innerWidth / 2,
-    y: window.innerHeight / 2
-  })); 
-  //cria basicamente o estado x e y do componente envolvido no wrap
-  //declara se está arrastando ou n
+    y: window.innerHeight / 2,
+  }));
+
   const handlePointerDown = (ev) => {
+
+    setZIndex(index);
+    if (setFocus) setFocus(true);
+
+    if (!ev.target.closest(".handle")) return;
+
     ev.stopPropagation();
-    setGrabbingMe(true); // impede o MainShell de iniciar o arraste
+    setGrabbingMe(true);
     setGrabbing(true);
     ev.currentTarget.setPointerCapture(ev.pointerId);
   };
+
   const handlePointerMove = (ev) => {
-    if (!grabbing) return;
     
+    if (!isGrabbingMe) return;
+
     setPos((prevPos) => ({
-      x: prevPos.x + (ev.movementX / zoom),
-      y: prevPos.y + (ev.movementY / zoom),
+      x: prevPos.x + ev.movementX / zoom,
+      y: prevPos.y + ev.movementY / zoom,
     }));
   };
-  //dps que o mouse solta, is dragging é false
+
   const handlePointerUp = (ev) => {
+    if (!isGrabbingMe) return;
+
     setGrabbingMe(false);
     setGrabbing(false);
 
-    ev.currentTarget.releasePointerCapture(ev.pointerId);
+    if (ev.currentTarget.hasPointerCapture(ev.pointerId)) {
+      ev.currentTarget.releasePointerCapture(ev.pointerId);
+    }
   };
 
   return (
     <section>
       <div
+        className={className}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         style={{
           position: "absolute",
           left: `${pos.x}px`,
           top: `${pos.y}px`,
-          cursor: grabbing ? "grabbing" : "grab",
+          cursor: isGrabbingMe ? "grabbing" : "grab",
           userSelect: "none",
-          zIndex: (isGrabbingMe && focus) ? index : defaultIndex
+          touchAction: "none", 
+          zIndex,
         }}
-        className="div-resizable hover-lift bg-primary bg-gradient p-5 rounded-9 w-auto h-auto shadow"
       >
         {children}
       </div>
