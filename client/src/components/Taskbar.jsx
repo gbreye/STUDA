@@ -16,7 +16,7 @@ export function TaskBar() {
   }
 
   return (
-    <nav className="navbar px-3 fixed-bottom">
+    <nav className="navbar p-4 fixed-bottom bg-transparent shadow">
       <Popup isOpen={isOpen}></Popup>
       <div className="container-fluid">
         <button type="button" className="btn btn-warning hover-lift" onClick={handleClickPlus}>

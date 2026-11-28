@@ -14,12 +14,34 @@ html, body {
 }
 
 .dot-grid {
-  background-image: radial-gradient(#9ca3af4f 1px, transparent 1px);
-  border-radius: 100px;
-  background-size: 30px 30px; 
+  position: relative;
+  --x: -999px;
+  --y: -999px;
+  background-image: radial-gradient(#9ca3af3d 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
+
 .blur-popup-shell {
-  background-color: rgba(0, 0, 0, 0.532);
-  backdrop-filter: blur(10px);
+  background-color: rgba(0, 0, 0, 0.795);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes aparecerSuave {
+  from {
+    opacity: 0;
+    transform: translateY(20px); 
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.show-entry {
+  animation: aparecerSuave 0.3s ease-out forwards;
+}
+
+.show-entry-text {
+  animation: aparecerSuave 0.8s ease-out forwards;
 }

@@ -50,7 +50,7 @@ export function Draggable({children}) {
           userSelect: "none",
           zIndex: (isGrabbingMe && focus) ? index : defaultIndex
         }}
-        className="div-resizable hover-lift bg-primary bg-gradient p-3 rounded w-auto h-auto shadow"
+        className="div-resizable hover-lift bg-primary bg-gradient p-5 rounded-9 w-auto h-auto shadow"
       >
         {children}
       </div>

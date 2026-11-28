@@ -8,8 +8,10 @@ export function Window({ windowName }) {
   return <div dangerouslySetInnerHTML={{ __html: htmlString }} />;
   }
   return (
+    <>
     <Draggable>
       <HtmlRenderer htmlString={htmlString} />
     </Draggable>
+    </>
   );
 }
