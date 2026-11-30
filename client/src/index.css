@@ -49,3 +49,8 @@ html, body {
 .show-entry-text {
   animation: aparecerSuave 0.8s ease-out forwards;
 }
+
+.resizing-handle {
+  cursor: pointer;
+  resize: both;
+}
