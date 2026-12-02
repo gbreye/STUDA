@@ -1,23 +1,20 @@
-
 import { useState } from "react";
 import { useIndex } from "../context/IndexContext";
 import { useZoom } from "../context/ZoomContext";
 
 export function Draggable({ children, className = "" }) {
   const { zoom } = useZoom();
-  const { index, grabbing, setGrabbing, focus, setFocus } = useIndex();
-
+  const { setGrabbing, bringToFront } = useIndex();
+  const { resize, setIsRezing} = useState(false);
   const [isGrabbingMe, setGrabbingMe] = useState(false);
-  const [zIndex, setZIndex] = useState(0);
+  const [zIndex, setZIndex] = useState(1);
   const [pos, setPos] = useState(() => ({
     x: window.innerWidth / 2,
     y: window.innerHeight / 2,
   }));
 
   const handlePointerDown = (ev) => {
-
-    setZIndex(index);
-    if (setFocus) setFocus(true);
+    setZIndex(bringToFront());
 
     if (!ev.target.closest(".handle")) return;
 
@@ -28,7 +25,6 @@ export function Draggable({ children, className = "" }) {
   };
 
   const handlePointerMove = (ev) => {
-    
     if (!isGrabbingMe) return;
 
     setPos((prevPos) => ({
@@ -62,9 +58,10 @@ export function Draggable({ children, className = "" }) {
           top: `${pos.y}px`,
           cursor: isGrabbingMe ? "grabbing" : "grab",
           userSelect: "none",
-          touchAction: "none", 
+          touchAction: "none",
           zIndex,
-          resize: "both"
+          resize: "both",
+          overflow: "auto",
         }}
       >
         {children}
