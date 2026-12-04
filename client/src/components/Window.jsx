@@ -10,8 +10,8 @@ const COLOR_MAP = {
 
 const stopDrag = (e) => e.stopPropagation();
 
-export function Window({ windowName, color }) {
-  const [isOpen, setIsOpen] = useState(true);
+export function Window({ windowName, color, isOpen, onClose }) {
+  
   const { htmlString, jsString } = getNotes();
 
   if (!isOpen) return null;
@@ -19,7 +19,7 @@ export function Window({ windowName, color }) {
   const bgType = COLOR_MAP[color] ?? COLOR_MAP.Primary;
 
   return (
-    <Draggable
+    <Draggable 
       className={`hover-lift p-5 rounded-9 d-flex align-items-center justify-content-center flex-column ${bgType} bg-gradient show-entry shadow w-50 h-50 resizing-handle position-relative`}
     >
       <div className="navbar bg-transparent shadow-none handle position-absolute top-0 start-0 end-0 m- p-1 hover-lift d-flex justify-content-between">
@@ -31,14 +31,14 @@ export function Window({ windowName, color }) {
           className="btn btn-danger rounded-pill d-flex align-items-center justify-content-center hover-lift"
           onMouseDown={stopDrag}
           onPointerDown={stopDrag}
-          onClick={() => setIsOpen(false)}
+          onClick={onClose}
         >
           Fechar
         </button>
       </div>
 
       <div
-        className="window-content overflow-auto w-100 h-100"
+        className="window-content overflow-none w-100 h-100"
         style={{ minHeight: 0, marginTop: "2.5rem" }}
         onMouseDown={stopDrag}
         onPointerDown={stopDrag}

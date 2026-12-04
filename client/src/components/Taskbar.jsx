@@ -1,13 +1,11 @@
-import { useState } from "react";
-import Popup from "./Popup.jsx";
+
 import { useZoom } from "./context/ZoomContext";
 
-
-export function TaskBar() {
-  const [isOpen, setIsOpen] = useState(false);
+export function TaskBar({handleSwitchApp}) {
   const {zoom, setZoom} = useZoom();
 
   const handleClickPlus = () => {
+    console.log("a")
     setZoom(Math.round((zoom + 0.1) * 10) / 10);
   }
 
@@ -17,8 +15,10 @@ export function TaskBar() {
 
   return (
     <nav className="navbar p-4 fixed-bottom bg-transparent shadow">
-      <Popup isOpen={isOpen}></Popup>
       <div className="container-fluid">
+        <button type="button" className="btn btn-warning hover-lift" onClick={handleSwitchApp}>
+          Notas
+        </button>
         <button type="button" className="btn btn-warning hover-lift" onClick={handleClickPlus}>
           +
         </button>

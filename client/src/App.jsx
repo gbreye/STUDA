@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Header } from './components/Header'
-import { TaskBar } from './components/Taskbar'
+
 import { MainShell } from './components/Main-shell'
 import { ZoomProvider } from './components/context/ZoomContext'
 import Popup from './components/Popup'
@@ -20,7 +20,6 @@ function App() {
       <Header></Header>
       <ZoomProvider>
           <MainShell></MainShell>
-          <TaskBar></TaskBar>
       </ZoomProvider>
       </div>
     </>

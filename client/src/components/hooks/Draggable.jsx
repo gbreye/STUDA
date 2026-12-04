@@ -12,8 +12,8 @@ export function Draggable({ children, className = "" }) {
   const [isGrabbingMe, setGrabbingMe] = useState(false);
   const [zIndex, setZIndex] = useState(0);
   const [pos, setPos] = useState(() => ({
-    x: window.innerWidth / 2,
-    y: window.innerHeight / 2,
+    x: window.innerWidth / 4,
+    y: window.innerHeight / 4,
   }));
 
   const handlePointerDown = (ev) => {
@@ -64,9 +64,9 @@ export function Draggable({ children, className = "" }) {
           top: `${pos.y}px`,
           cursor: isGrabbingMe ? "grabbing" : "grab",
           userSelect: "none",
-          touchAction: "none", 
+          touchAction: "none",
           zIndex,
-          resize: "both"
+          resize: "both",
         }}
       >
         {children}

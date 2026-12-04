@@ -1,54 +1,66 @@
-import { use, useState } from "react";
-import { Window } from "./Window";
-import { useZoom } from "./context/ZoomContext";
-import { IndexProvider } from "./context/IndexContext";
+import { useState } from 'react';
+import { Window } from './Window';
+import { useZoom } from './context/ZoomContext';
+import { IndexProvider } from './context/IndexContext';
+import { TaskBar } from './Taskbar';
 
 export function MainShell() {
-    //estados
-    //basicamente posição e estado de verificação
+  const [isOpen, setIsOpen] = useState(true);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
+  const { zoom } = useZoom();
+
+  const handleClose = () => {
+    console.log('click');
+    setIsOpen((prev) => !prev);
+  };
+
   const handlePointerDown = (ev) => {
-  setIsDragging(true);
-  ev.currentTarget.setPointerCapture(ev.pointerId);
-};
-  const {zoom, setZoom} = useZoom();
+    if (ev.target.closest('button, input, textarea')) return;
+
+    setIsDragging(true);
+    ev.currentTarget.setPointerCapture(ev.pointerId);
+  };
+
   const handlePointerMove = (ev) => {
     if (!isDragging) return;
-
     setPos((prevPos) => ({
-      x: prevPos.x + ev.movementX,
-      y: prevPos.y + ev.movementY,
+      x: prevPos.x + ev.movementX / zoom,
+      y: prevPos.y + ev.movementY / zoom,
     }));
   };
-  //depois que o mouse solta, is dragging é false
+
   const handlePointerUp = (ev) => {
     setIsDragging(false);
-    ev.currentTarget.releasePointerCapture(ev.pointerId);
+    if (ev.currentTarget.hasPointerCapture(ev.pointerId)) {
+      ev.currentTarget.releasePointerCapture(ev.pointerId);
+    }
   };
 
   return (
-    <div 
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      style={{
-        position: "absolute",
-        left: `${pos.x}px`,
-        top: `${pos.y}px`,
-        cursor: isDragging ? "grabbing" : "grab",
-        userSelect: "none",
-        width:"100vw",
-        height:"100vh",
-        zIndex: 0,
-        scale: zoom,
-      }}
-      className="hover-lift"
-    >
-      <IndexProvider>
-        <Window windowName={"Notas"} color={"Blue"}></Window>
-      <Window windowName={"Calculadora"}></Window>
-      </IndexProvider>
-    </div>
+    <>
+      <TaskBar handleSwitchApp={handleClose} />
+      <div
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        style={{
+          position: 'absolute',
+          left: `${pos.x}px`,
+          top: `${pos.y}px`,
+          cursor: isDragging ? 'grabbing' : 'grab',
+          userSelect: 'none',
+          width: '100vw',
+          height: '100vh',
+          zIndex: 0,
+          transform: `scale(${zoom})`,
+        }}
+        className="hover-lift d-flex align-items-center justify-content-center"
+      >
+        <IndexProvider>
+          <Window windowName="Notas" isOpen={isOpen} onClose={handleClose} />
+        </IndexProvider>
+      </div>
+    </>
   );
 }

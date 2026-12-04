@@ -1,3 +1,6 @@
+import { useEffect, useRef } from "react";
+
+
 export function HtmlRunner({ html, js }) {
   const srcDoc = `<!doctype html>
 <html style="color-scheme: normal">
