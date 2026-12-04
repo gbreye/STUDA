@@ -1,24 +1,22 @@
-import React, { useState, useMemo } from 'react';
-import { Draggable } from './hooks/Draggable';
-import { getNotes } from './hooks/ParseJson';
-import parse from 'html-react-parser';
+import { useState } from "react";
+import { Draggable } from "./hooks/Draggable";
+import { getNotes } from "./hooks/ParseJson";
+import { HtmlRunner } from "./htmlRunner";
 
 const COLOR_MAP = {
-  Primary: 'bg-primary',
-  Blue: 'bg-blue',
+  Primary: "bg-primary",
+  Blue: "bg-blue",
 };
+
+const stopDrag = (e) => e.stopPropagation();
 
 export function Window({ windowName, color }) {
   const [isOpen, setIsOpen] = useState(true);
-  const { htmlString } = getNotes();
-
-  const parsedContent = useMemo(() => {
-    return htmlString ? parse(htmlString) : null;
-  }, [htmlString]);
+  const { htmlString, jsString } = getNotes();
 
   if (!isOpen) return null;
 
-  const bgType = COLOR_MAP[color] ?? 'bg-primary';
+  const bgType = COLOR_MAP[color] ?? COLOR_MAP.Primary;
 
   return (
     <Draggable
@@ -31,16 +29,20 @@ export function Window({ windowName, color }) {
         <button
           type="button"
           className="btn btn-danger rounded-pill d-flex align-items-center justify-content-center"
-          onMouseDown={(e) => e.stopPropagation()}
-          onPointerDown={(e) => e.stopPropagation()}
+          onMouseDown={stopDrag}
+          onPointerDown={stopDrag}
           onClick={() => setIsOpen(false)}
         >
           Fechar
         </button>
       </div>
 
-      <div className="window-content mt-5 overflow-auto w-100">
-        {parsedContent}
+      <div
+        className="window-content mt-5 overflow-auto w-100"
+        onMouseDown={stopDrag}
+        onPointerDown={stopDrag}
+      >
+        <HtmlRunner html={htmlString} js={jsString} />
       </div>
     </Draggable>
   );

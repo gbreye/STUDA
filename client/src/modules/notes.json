@@ -1,3 +1,4 @@
 {
-  "html": "<section><h1>Olá mundo</h1><button class=btn hover-lift>Clique aqui</button></section>"
+  "html": "<section><h1>Olá mundo</h1><button id=\"btn\" class=\"btn hover-lift\">Clique aqui</button></section>",
+  "js": "console.log('js rodou', root); root.querySelector('#btn').addEventListener('click', () => alert('Clique'));"
 }
