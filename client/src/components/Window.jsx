@@ -38,12 +38,13 @@ export function Window({ windowName, color }) {
       </div>
 
       <div
-        className="window-content mt-5 overflow-auto w-100 "
-        onMouseDown={stopDrag}
-        onPointerDown={stopDrag}
-      >
-        <HtmlRunner html={htmlString} js={jsString} />
-      </div>
+  className="window-content overflow-auto w-100 flex-grow-1"
+  style={{ minHeight: 0, marginTop: "4rem" }}
+  onMouseDown={stopDrag}
+  onPointerDown={stopDrag}
+>
+  <HtmlRunner html={htmlString} js={jsString} />
+</div>
     </Draggable>
   );
 }

@@ -14,5 +14,5 @@ export function HtmlRunner({ html, js }) {
     }
   }, [html, js]);
 
-  return <div ref={ref} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div ref={ref} style={{ height: "100%" }} dangerouslySetInnerHTML={{ __html: html }} />;
 }
