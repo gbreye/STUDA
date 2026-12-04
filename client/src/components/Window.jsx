@@ -38,7 +38,7 @@ export function Window({ windowName, color }) {
       </div>
 
       <div
-        className="window-content mt-5 overflow-auto w-100"
+        className="window-content mt-5 overflow-auto w-100 "
         onMouseDown={stopDrag}
         onPointerDown={stopDrag}
       >
