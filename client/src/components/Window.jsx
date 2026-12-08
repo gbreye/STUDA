@@ -1,6 +1,7 @@
 import { Draggable } from "./hooks/Draggable";
 import { getNotes } from "./hooks/ParseJson";
 import { HtmlRunner } from "./htmlRunner";
+import { useRef, useState, useImperativeHandle } from "react";
 
 const COLOR_MAP = {
   Primary: "bg-primary",
@@ -9,10 +10,17 @@ const COLOR_MAP = {
 
 const stopDrag = (e) => e.stopPropagation();
 
-export function Window({ windowName, color, isOpen, onClose }) {
+export function Window({ windowName, color, ref, onClose }) {
+  const [open, setIsOpen] = useState(true);
   const { htmlString, jsString } = getNotes();
 
-  if (!isOpen) return null;
+  useImperativeHandle(ref, () => ({
+    open: () => setIsOpen(true),
+    close: () => setIsOpen(false),
+  }));
+
+
+  if (!open) return null;
   
 
   const isColor = color ? color : "bg-primary";

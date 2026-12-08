@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Window } from './Window';
 import { useZoom } from './context/ZoomContext';
 import { TaskBar } from './Taskbar';
@@ -9,9 +9,11 @@ export function MainShell() {
   const [isDragging, setIsDragging] = useState(false);
   const { zoom } = useZoom();
 
-  const handleClose = () => {
+  const windowRefs = useRef({});
+
+  const handleClose = (windowName) => {
     console.log('click');
-    setIsOpen((prev) => !prev);
+    windowRefs.current[windowName]?.close();
   };
 
   const handlePointerDown = (ev) => {
@@ -49,15 +51,15 @@ export function MainShell() {
           top: `${pos.y}px`,
           cursor: isDragging ? 'grabbing' : 'grab',
           userSelect: 'none',
-          width: '100vw',
-          height: '100vh',
+          width: '100dvw',
+          height: '100dvh',
           zIndex: 0,
           transform: `scale(${zoom})`,
         }}
         className="hover-lift d-flex align-items-center justify-content-center"
       >
-          <Window windowName="Notas" isOpen={isOpen} onClose={handleClose} />
-          <Window windowName="Notas1" isOpen={isOpen} onClose={handleClose} color={"bg-accent"}/>
+          <Window windowName="Notas" isOpen={isOpen} onClose={handleClose} ref={windowRefs}/>
+          <Window windowName="Notas1" isOpen={isOpen} onClose={handleClose} ref={windowRefs} color={"bg-accent"}/>
       </div>
     </>
   );
