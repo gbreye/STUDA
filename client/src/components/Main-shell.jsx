@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Window } from './Window';
 import { useZoom } from './context/ZoomContext';
-import { IndexProvider } from './context/IndexContext';
 import { TaskBar } from './Taskbar';
 
 export function MainShell() {
@@ -57,9 +56,8 @@ export function MainShell() {
         }}
         className="hover-lift d-flex align-items-center justify-content-center"
       >
-        <IndexProvider>
           <Window windowName="Notas" isOpen={isOpen} onClose={handleClose} />
-        </IndexProvider>
+          <Window windowName="Notas1" isOpen={isOpen} onClose={handleClose} color={"bg-accent"}/>
       </div>
     </>
   );

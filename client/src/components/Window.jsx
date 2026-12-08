@@ -13,8 +13,9 @@ export function Window({ windowName, color, isOpen, onClose }) {
   const { htmlString, jsString } = getNotes();
 
   if (!isOpen) return null;
+  
 
-  const bgType = COLOR_MAP[color] ?? COLOR_MAP.Primary;
+  const isColor = color ? color : "bg-primary";
 
   return (
     <Draggable
@@ -26,7 +27,7 @@ export function Window({ windowName, color, isOpen, onClose }) {
         minWidth: 300,
         minHeight: 200,
       }}
-      className={`hover-lift p-5 rounded-9 d-flex align-items-center justify-content-center flex-column ${bgType} bg-gradient show-entry shadow position-relative`}
+      className={`hover-lift p-5 rounded-9 d-flex align-items-center justify-content-center flex-column ${isColor} bg-gradient show-entry shadow position-relative`}
     >
       <div className="navbar bg-transparent shadow-none handle position-absolute top-0 start-0 end-0 m-0 p-1 hover-lift d-flex justify-content-between">
         <h4 className="rounded-pill fg-black fw-semibold px-4 py-2 m-0 show-entry-text">
@@ -49,7 +50,7 @@ export function Window({ windowName, color, isOpen, onClose }) {
         onMouseDown={stopDrag}
         onPointerDown={stopDrag}
       >
-        <HtmlRunner html={htmlString} js={jsString} />
+        <HtmlRunner html={htmlString} js={jsString}/>
       </div>
     </Draggable>
   );

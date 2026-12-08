@@ -1,14 +1,13 @@
 import { useState } from "react";
-import { useIndex } from "../context/IndexContext";
 import { useZoom } from "../context/ZoomContext";
-import { getNotes } from "./ParseJson";
+
+let highestZIndex = 1;
 
 export function Draggable({ children, className = "", style }) {
   const { zoom } = useZoom();
-  const { index, grabbing, setGrabbing, focus, setFocus } = useIndex();
-
   const [isGrabbingMe, setGrabbingMe] = useState(false);
-  const [zIndex, setZIndex] = useState(0);
+  const [zIndex, setZIndex] = useState(1);
+
   const [pos, setPos] = useState(() => ({
     x: window.innerWidth / 4,
     y: window.innerHeight / 4,
@@ -16,19 +15,17 @@ export function Draggable({ children, className = "", style }) {
 
   const handlePointerDown = (ev) => {
     ev.stopPropagation();
-    setZIndex(index);
-    if (setFocus) setFocus(true);
-
     if (!ev.target.closest(".handle")) return;
 
+    highestZIndex += 1;
+    setZIndex(highestZIndex);
+
     setGrabbingMe(true);
-    setGrabbing(true);
     ev.currentTarget.setPointerCapture(ev.pointerId);
   };
 
   const handlePointerMove = (ev) => {
     if (!isGrabbingMe) return;
-
     setPos((prevPos) => ({
       x: prevPos.x + ev.movementX / zoom,
       y: prevPos.y + ev.movementY / zoom,
@@ -37,10 +34,7 @@ export function Draggable({ children, className = "", style }) {
 
   const handlePointerUp = (ev) => {
     if (!isGrabbingMe) return;
-
     setGrabbingMe(false);
-    setGrabbing(false);
-
     if (ev.currentTarget.hasPointerCapture(ev.pointerId)) {
       ev.currentTarget.releasePointerCapture(ev.pointerId);
     }
@@ -62,7 +56,7 @@ export function Draggable({ children, className = "", style }) {
           cursor: isGrabbingMe ? "grabbing" : "grab",
           userSelect: "none",
           touchAction: "none",
-          zIndex,
+          zIndex: zIndex,
         }}
       >
         {children}
