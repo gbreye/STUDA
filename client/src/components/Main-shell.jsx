@@ -4,17 +4,25 @@ import { useZoom } from './context/ZoomContext';
 import { TaskBar } from './Taskbar';
 
 export function MainShell() {
-  const [isOpen, setIsOpen] = useState(true);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const { zoom } = useZoom();
 
   const windowRefs = useRef({});
 
+  const setWindowRef = (windowName) => (el) => {
+    if (el) {
+      windowRefs.current[windowName] = el;
+    } else {
+      delete windowRefs.current[windowName];
+    }
+  };
+
   const handleClose = (windowName) => {
-    console.log('click');
+    console.log('click', windowName);
     windowRefs.current[windowName]?.close();
   };
+
 
   const handlePointerDown = (ev) => {
     if (ev.target.closest('button, input, textarea')) return;
@@ -58,8 +66,8 @@ export function MainShell() {
         }}
         className="hover-lift d-flex align-items-center justify-content-center"
       >
-          <Window windowName="Notas" isOpen={isOpen} onClose={handleClose} ref={windowRefs}/>
-          <Window windowName="Notas1" isOpen={isOpen} onClose={handleClose} ref={windowRefs} color={"bg-accent"}/>
+          <Window windowName="Notas"  onClose={handleClose} ref={setWindowRef("Notas")}/>
+          <Window windowName="Notas1" onClose={handleClose} ref={setWindowRef("Notas1")} color={"bg-accent"}/>
       </div>
     </>
   );

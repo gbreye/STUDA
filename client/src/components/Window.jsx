@@ -17,17 +17,15 @@ export function Window({ windowName, color, ref, onClose }) {
   useImperativeHandle(ref, () => ({
     open: () => setIsOpen(true),
     close: () => setIsOpen(false),
+    toggle: () => setIsOpen((prev) => !prev),
   }));
-
-
-  if (!open) return null;
-  
 
   const isColor = color ? color : "bg-primary";
 
   return (
     <Draggable
       style={{
+        display: open ? "flex" : "none",
         resize: "both",
         overflow: "auto",
         width: "50%",
@@ -35,7 +33,7 @@ export function Window({ windowName, color, ref, onClose }) {
         minWidth: 300,
         minHeight: 200,
       }}
-      className={`hover-lift p-5 rounded-9 d-flex align-items-center justify-content-center flex-column ${isColor} bg-gradient show-entry shadow position-relative`}
+      className={`hover-lift p-5 rounded-9 align-items-center justify-content-center flex-column ${isColor} bg-gradient show-entry shadow position-relative`}
     >
       <div className="navbar bg-transparent shadow-none handle position-absolute top-0 start-0 end-0 m-0 p-1 hover-lift d-flex justify-content-between">
         <h4 className="rounded-pill fg-black fw-semibold px-4 py-2 m-0 show-entry-text">
@@ -46,7 +44,7 @@ export function Window({ windowName, color, ref, onClose }) {
           className="btn btn-danger rounded-pill d-flex align-items-center justify-content-center hover-lift"
           onMouseDown={stopDrag}
           onPointerDown={stopDrag}
-          onClick={onClose}
+          onClick={() => onClose(windowName)}
         >
           Fechar
         </button>
@@ -63,3 +61,7 @@ export function Window({ windowName, color, ref, onClose }) {
     </Draggable>
   );
 }
+
+
+
+
