@@ -23,6 +23,11 @@ export function MainShell() {
     windowRefs.current[windowName]?.close();
   };
 
+  const handleToogle = (windowName) => {
+    console.log('click', windowName);
+    windowRefs.current[windowName]?.toggle();
+  }
+
 
   const handlePointerDown = (ev) => {
     if (ev.target.closest('button, input, textarea')) return;
@@ -48,7 +53,7 @@ export function MainShell() {
 
   return (
     <>
-      <TaskBar handleSwitchApp={handleClose} />
+      <TaskBar handleSwitchApp={handleToogle} />
       <div
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}

@@ -16,8 +16,12 @@ export function TaskBar({handleSwitchApp}) {
   return (
     <nav className="navbar p-4 fixed-bottom bg-transparent shadow">
       <div className="container-fluid">
-        <button type="button" className="btn btn-warning hover-lift" onClick={handleSwitchApp}>
+        <button type="button" className="btn btn-warning hover-lift" onClick={() => handleSwitchApp("Notas")}>
           Notas
+        </button>
+
+        <button type="button" className="btn btn-warning hover-lift" onClick={() => handleSwitchApp("Notas1")}>
+          Notas1
         </button>
         <button type="button" className="btn btn-warning hover-lift" onClick={handleClickPlus}>
           +
