@@ -1,7 +1,9 @@
 import { useZoom } from "./context/ZoomContext";
+import { getCode } from "./hooks/ParseJson";
 
 export function TaskBar({ handleSwitchApp }) {
   const { zoom, setZoom } = useZoom();
+  const arrApp = getCode();
 
   const handleClickPlus = () => {
     console.log("a");
@@ -16,29 +18,9 @@ export function TaskBar({ handleSwitchApp }) {
     <nav className=" p-4 fixed-bottom shadow">
       <div className="d-flex container-fluid justify-content-between align-items-center">
         <div className="d-flex gap-3">
-          <button
-            type="button"
-            className="btn btn-warning hover-lift"
-            onClick={() => handleSwitchApp("Notas")}
-          >
-            Notas
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-warning hover-lift"
-            onClick={() => handleSwitchApp("Notas1")}
-          >
-            Notas1
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-warning hover-lift"
-            onClick={() => handleSwitchApp("Notas2")}
-          >
-            Notas2
-          </button>
+          {arrApp.map((app) => (
+                  <button onClick={() => handleSwitchApp(app.name)} className="btn btn-warning">{app.name}</button>
+          ))}
         </div>
         <div>
           <button
