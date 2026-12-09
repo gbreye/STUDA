@@ -33,6 +33,10 @@ html, body {
   backdrop-filter: blur(2px);
 }
 
+.back-blur {
+  backdrop-filter: blur(20px);
+}
+
 @keyframes aparecerSuave {
   from {
     opacity: 0;

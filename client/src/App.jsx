@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Header } from './components/Header'
 
-import { MainShell } from './components/Main-shell'
+import { MainShell } from './components/MainShell'
 import { ZoomProvider } from './components/context/ZoomContext'
 import Popup from './components/Popup'
 
@@ -12,11 +12,11 @@ function App() {
     setIsOpen(false);
   }
 
-  //<Popup isOpen={isOpen} onClose={handleClose} Title={"Atenção!"} Type={"Primary"} Content={"O STUDA ainda está em desenvolvimento! Obrigado por utilizar!"}></Popup>
 
   return (
     <>
     <div className="dot-grid vw-100 vh-100">
+    <Popup isOpen={isOpen} onClose={handleClose} Title={"Atenção!"} Type={"Primary"} Content={"O STUDA ainda está em desenvolvimento! Obrigado por utilizar!"}></Popup>
       <Header></Header>
       <ZoomProvider>
           <MainShell></MainShell>

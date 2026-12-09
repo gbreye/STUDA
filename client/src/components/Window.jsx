@@ -1,6 +1,6 @@
 import { Draggable } from "./hooks/Draggable";
 import { getNotes } from "./hooks/ParseJson";
-import { HtmlRunner } from "./htmlRunner";
+import { HtmlRunner } from "./HtmlRunner";
 import { useRef, useState, useImperativeHandle } from "react";
 
 const COLOR_MAP = {
@@ -11,8 +11,8 @@ const COLOR_MAP = {
 const stopDrag = (e) => e.stopPropagation();
 
 export function Window({ windowName, color, ref, onClose }) {
-  const [open, setIsOpen] = useState(true);
-  const { htmlString, jsString } = getNotes();
+  const [open, setIsOpen] = useState(false);
+  const { name, html, js } = getNotes()[0];
 
   useImperativeHandle(ref, () => ({
     open: () => setIsOpen(true),
@@ -56,7 +56,7 @@ export function Window({ windowName, color, ref, onClose }) {
         onMouseDown={stopDrag}
         onPointerDown={stopDrag}
       >
-        <HtmlRunner html={htmlString} js={jsString}/>
+        <HtmlRunner html={html} js={js}/>
       </div>
     </Draggable>
   );

@@ -1,8 +1,12 @@
-import notesData from '../../modules/notes.json';
+const files = import.meta.glob('../../modules/*.json', { eager: true });
 
 export const getNotes = () => {
-  return {
-    htmlString: notesData.html,
-    jsString: notesData.js
-  }
+  return Object.values(files).map((modulo) => {
+    const conteudo = modulo.default || modulo;
+    return {
+      name: conteudo.name,
+      html: conteudo.html,
+      js: conteudo.js,
+    };
+  });
 };

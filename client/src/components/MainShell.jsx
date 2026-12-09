@@ -2,11 +2,15 @@ import { useState, useRef } from 'react';
 import { Window } from './Window';
 import { useZoom } from './context/ZoomContext';
 import { TaskBar } from './Taskbar';
+import { getNotes } from './hooks/ParseJson'
 
 export function MainShell() {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const { zoom } = useZoom();
+  const {name, html, js} = getNotes();
+
+  console.log(name, html, js)
 
   const windowRefs = useRef({});
 
@@ -69,10 +73,11 @@ export function MainShell() {
           zIndex: 0,
           transform: `scale(${zoom})`,
         }}
-        className="hover-lift d-flex align-items-center justify-content-center"
+        className="hover-lift d-flex align-items-center justify-content-center shadow-none"
       >
           <Window windowName="Notas"  onClose={handleClose} ref={setWindowRef("Notas")}/>
-          <Window windowName="Notas1" onClose={handleClose} ref={setWindowRef("Notas1")} color={"bg-accent"}/>
+          <Window windowName="Notas1" onClose={handleClose} ref={setWindowRef("Notas1")} color={"bg-blue"}/>
+          <Window windowName="Notas2" onClose={handleClose} ref={setWindowRef("Notas2")} color={"bg-accent"}/>
       </div>
     </>
   );

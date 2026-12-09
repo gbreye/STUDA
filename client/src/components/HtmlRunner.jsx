@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef } from "react";
 
 const FONT_FAMILY = '"ZT Nature", system-ui, sans-serif';
-
+//vamos lá, basicamente os dados são salvos via postMensage atraves do navegador, permitindo que seja usado de foram anonima
+// pra ser seguro e não se tornar um cross-site-scripting se usa um Iframe isolando o codigo e pra permitir que os dados seja salv
+//criamos um argumento uma bridge com get e set de dados para salvar e buscar esses.
 const BRIDGE = `
 const __pending = {};
 const store = {
