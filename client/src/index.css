@@ -11,6 +11,10 @@
   --bs-bg-blue: #00b9e7;/* links */
 }
 
+* {
+  overflow: none;
+}
+
 html, body {
   overflow: hidden;
   width: 100vw;
@@ -34,7 +38,8 @@ html, body {
 }
 
 .back-blur {
-  backdrop-filter: blur(20px);
+  background-color: rgba(21, 21, 21, 0.498);
+  backdrop-filter: blur(10px);
 }
 
 @keyframes aparecerSuave {

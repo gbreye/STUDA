@@ -49,7 +49,7 @@ ${js.replace(/<\/script/gi, "<\\/script")}
 </html>`;
 
 // Cria a estrutura do html e repassa pro iframe
-export function HtmlRunner({ html, js, moduleId = "default" }) {
+export function HtmlRunner({ html, js, moduleId = "default",  }) {
   const ref = useRef(null);
   const srcDoc = useMemo(() => buildDoc(html ?? "", js ?? ""), [html, js]);
 
@@ -79,7 +79,7 @@ export function HtmlRunner({ html, js, moduleId = "default" }) {
       ref={ref}
       title={moduleId}
       srcDoc={srcDoc}
-      sandbox="allow-scripts allow-modals"
+      sandbox="allow-scripts allow-modals allow-presentation allow-popups allow-same-origin"
       style={{
         width: "100%",
         height: "100%",
