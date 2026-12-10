@@ -29,6 +29,7 @@ const buildDoc = (html, js) => `<!doctype html>
 <meta name="color-scheme" content="normal">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/zt-nature">
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css'>
 <style>
   :root{color-scheme:normal;--bs-body-font-family:${FONT_FAMILY}}
   html,body{height:100%;margin:0;background:transparent !important;font-family:${FONT_FAMILY}}
