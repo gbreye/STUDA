@@ -1,22 +1,56 @@
 # STUDA
-O STUDA é um aplicativo Web feito de um estudante, para outro, nele, você tem acesso a uma área de trabalho só sua tendo seus próprios apps, Cadernos, Calculadora, Post-Its tudo dentro de um app só, feito exclusivamente para adapatar o acesso a ferramentas de estudo para a maioria dos estudantes.
-# O que o STUDA pode fazer?
-Principalmente, reunir todos os aplicativos e ambientes de estudo que você utilizava em um só app, sem a necessidade de login, nele você também consegue rodar seus próprios apps adicionando eles dentro do seu ambiente, isso possibilita reunir ferramentas como slides, tabelas, e tudo o que você pode imaginar para seu ambiente
-# O STUDA está em DESENVOLVIMENTO
-Não possui todas as funções prontas e ainda carece de funções essências!!
-# Como desenvolver seu próprio app para o STUDA
-Basicamente o STUDA usa JSON para parsear criar seus apps dentro do programa, apenas requisitando conhecimentos de HTML, CSS e JS básicos.
-A estrutura principal é
-"name": "NOME DO SEU APP",
-"color": "usando o bootstrap: bg-accent",
-"html": "<div><h1>Hello World!</h1></div>",
-"js":"console.log('hello world');"
 
-Tudo isso dentro de um objeto JSON
-Além disso deve se ressaltar que é necessário a formatação das strings, com /n e a utilização de "" e ''
+O STUDA é um aplicativo web feito por um estudante, para estudantes. Ele oferece uma área de trabalho só sua, com Cadernos, Calculadora, Post-its e outros apps, tudo em um só lugar e **sem necessidade de login**.
 
-Para salvar ou buscar os dados da aplicação, se usa:
-store.get()
-store.set()
+## O que o STUDA pode fazer?
 
+Reunir em um único app as ferramentas de estudo que você usaria separadas. Você também pode **adicionar seus próprios apps** ao ambiente, como slides, tabelas ou qualquer outra ferramenta que imaginar.
 
+## ⚠️ Em desenvolvimento
+
+O STUDA ainda não tem todas as funções prontas e carece de recursos essenciais. Mudanças são esperadas.
+
+## Como criar seu próprio app
+
+Cada app é um objeto JSON. Basta conhecer o básico de HTML, CSS e JS.
+
+```json
+{
+  "name": "Meu App",
+  "color": "bg-accent",
+  "html": "<div><h1>Hello World!</h1></div>",
+  "js": "console.log('hello world');"
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `name` | Nome do app |
+| `color` | Classe de cor do Bootstrap (ex.: `bg-accent`) |
+| `html` | Conteúdo do app, como string |
+| `js` | Script do app, como string |
+
+### Atenção à formatação das strings
+
+- Quebras de linha devem ser escritas como `\n`.
+- O JSON usa aspas duplas (`"`). Dentro das strings, use aspas simples (`'`) ou escape as duplas com `\"`.
+
+Exemplo com várias linhas:
+
+```json
+{
+  "name": "Contador",
+  "color": "bg-accent",
+  "html": "<div>\n  <h1 id='n'>0</h1>\n  <button id='b'>+1</button>\n</div>",
+  "js": "const n = document.getElementById('n');\ndocument.getElementById('b').onclick = () => { n.textContent = +n.textContent + 1; };"
+}
+```
+
+### Salvando e buscando dados
+
+Use a API `store`:
+
+```js
+store.set('chave', valor);   // salva
+store.get('chave');          // busca
+```
