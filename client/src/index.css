@@ -1,12 +1,7 @@
 :root {
   --bs-primary-base: #F54927;
   --bs-primary-bg: #F54927;
-  --bs-primary-border: #F54927;
   --bs-body-font-family: "ZT Nature", system-ui, sans-serif;
-
-  --bs-body-color: #ffffff;        /* texto geral */
-  --bs-heading-color: #ffffff;     /* títulos (h1-h6) */
-  --bs-link-color: #F54927;
   
   --bs-bg-blue: #00b9e7;/* links */
 }
@@ -59,7 +54,7 @@ html, body {
 }
 
 .pop-hover:hover {
-  scale: 1.1; 
+  scale: 1.05; 
 }
 
 .pop-hover:active {

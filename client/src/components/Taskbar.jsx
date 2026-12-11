@@ -1,15 +1,14 @@
-import { useZoom } from "./context/ZoomContext";
-import { getCode } from "./hooks/ParseJson";
+import { useZoom } from './context/ZoomContext';
+import { getCode } from './hooks/ParseJson';
 
 export function TaskBar({ handleSwitchApp }) {
   const { zoom, setZoom } = useZoom();
   const arrApp = getCode();
-
-  const rawApps = localStorage.getItem("Apps");
+  const rawApps = localStorage.getItem('Apps');
   const appsList = rawApps ? JSON.parse(rawApps) : [];
 
   const handleClickPlus = () => {
-    console.log("a");
+    console.log('a');
     setZoom(Math.round((zoom + 0.1) * 10) / 10);
   };
 
@@ -19,30 +18,44 @@ export function TaskBar({ handleSwitchApp }) {
   };
 
   return (
-    <nav className=" p-4 fixed-bottom shadow">
-      <div className="d-flex container-fluid justify-content-between align-items-center">
-        <div className="d-flex gap-3 p-4 rounded-pill back-blur">
+    <nav className="p-2 p-md-4 fixed-bottom shadow m-3">
+      <div className="d-flex container-fluid justify-content-between align-items-center gap-2 gap-md-3">
+        <div
+          className="d-flex align-items-center gap-2 gap-md-3 px-3 py-2 p-md-4 rounded-pill back-blur overflow-x-auto flex-nowrap"
+          style={{ scrollbarWidth: 'none' }}
+        >
           {arrApp.map((app) => (
-                  <button onClick={() => handleSwitchApp(app.name)} className={`btn btn-warning pop-hover `}>{app.name}</button>
+            <button
+              onClick={() => handleSwitchApp(app.name)}
+              className="btn btn-warning btn-sm pop-hover text-nowrap flex-shrink-0"
+            >
+              {app.name}
+            </button>
           ))}
           {appsList.map((app) => (
-                  <button onClick={() => handleSwitchApp(app.name)} className="btn btn-warning pop-hover">{app.name}</button>
+            <button
+              onClick={() => handleSwitchApp(app.name)}
+              className="btn btn-warning btn-sm pop-hover text-nowrap flex-shrink-0"
+            >
+              {app.name}
+            </button>
           ))}
         </div>
-        <div className="d-flex gap-3 back p-4 rounded-pill back-blur">
+
+        <div className="d-flex align-items-center gap-2 gap-md-3 px-3 py-2 p-md-4 rounded-pill back-blur flex-shrink-0">
           <button
             type="button"
-            className="btn btn-warning pop-hover rounded-pill"
+            className="btn btn-warning btn-sm pop-hover rounded-pill"
             onClick={handleClickPlus}
           >
-            <i class="fa-solid fa-plus"></i>
+            <i className="fa-solid fa-plus"></i>
           </button>
           <button
             type="button"
-            className="btn btn-warning pop-hover rounded-pill"
+            className="btn btn-warning btn-sm pop-hover rounded-pill"
             onClick={handleClickMinus}
           >
-            <i class="fa-solid fa-minus"></i>
+            <i className="fa-solid fa-minus"></i>
           </button>
         </div>
       </div>
