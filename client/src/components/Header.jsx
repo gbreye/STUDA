@@ -22,7 +22,7 @@ export function Header() {
     <header className="navbar navbar-expand bg-gradient bg-transparent px-3 py-2 z-3 show-entry clipped-glass">
       <div className="container-fluid">
         <img
-          src="../../public/Documento.png"
+          src="../../public/name.webp"
           className="pop-hover"
           alt=""
           width="150"

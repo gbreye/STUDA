@@ -79,7 +79,7 @@ export function HtmlRunner({ html, js, moduleId = "default",  }) {
       ref={ref}
       title={moduleId}
       srcDoc={srcDoc}
-      sandbox="allow-scripts allow-modals allow-presentation allow-popups allow-same-origin"
+      sandbox="allow-scripts allow-modals allow-presentation allow-popups"
       style={{
         width: "100%",
         height: "100%",
