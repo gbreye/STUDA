@@ -87,7 +87,7 @@ export function HtmlRunner({ html, js, moduleId = "default",  }) {
         border: 0,
         colorScheme: "normal",
         background: "transparent",
-        overflow: "none"
+        overflow: "hidden"
       }}
     />
   );

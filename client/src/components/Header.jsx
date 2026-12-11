@@ -1,12 +1,18 @@
 import { Title } from "./typhograpy/Title";
 import { useState } from "react";
 import Popup from "./Popup";
+import AddModule from "./AddModule";
 
 export function Header() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpenAbout, setIsOpen] = useState(false);
+  const [isOpenModule, setIsOpenModule] = useState(false);
 
   const handleClose = () => {
     setIsOpen(false);
+  }
+
+  const handleCloseModule = () => {
+    setIsOpenModule(false);
   }
 
   const openPopup = () => {
@@ -15,21 +21,22 @@ export function Header() {
   return (
     <header className="navbar navbar-expand bg-gradient bg-transparent px-3 py-2 z-3 show-entry clipped-glass">
       <div className="container-fluid">
-        <Title title="studa." size="h1" fs="fs-6"/>
+        <img src="../../public/Documento.png" alt="" width="150" height="75"/>
         
         <ul className="navbar-nav ms-auto mb-0 show-entry-text">
           <li className="nav-item">
-            <a className="nav-link active hover-lift" aria-current="page" href="#">Dashboard</a>
+            <a className="nav-link active pop-hover" aria-current="page" href="#">Dashboard</a>
           </li>
           <li className="nav-item">
-            <a className="nav-link hover-lift" href="#" onClick={openPopup}>Adicionar Apps</a>
+            <a className="nav-link  pop-hover" href="#" onClick={() => setIsOpenModule(true)}>Adicionar Apps</a>
           </li>
           <li className="nav-item">
-            <a className="nav-link hover-lift" href="#" onClick={openPopup}>Sobre</a>
+            <a className="nav-link pop-hover" href="#" onClick={openPopup}>Sobre</a>
           </li>
         </ul>
       </div>
-      <Popup isOpen={isOpen} onClose={handleClose} Title={"Ops!"} Type={"Alert"} Content={"Essa função ainda não está pronta!"}></Popup>
+      <Popup isOpen={isOpenAbout} onClose={handleClose} Title={"Sobre"} Type={"Warning"} Content={"O STUDA é um app para estudantes onde você escolhe o seu ambiente de estudos, incluindo, seus proprios apps! Utilize os apps padrão ou adicione os seus proprios e monte seu ambiente!"}></Popup>
+      <AddModule isOpen={isOpenModule} onClose={handleCloseModule} />
     </header>
   );
 }

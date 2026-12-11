@@ -53,9 +53,25 @@ html, body {
   }
 }
 
+.pop-hover {
+  scale: 1;
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pop-hover:hover {
+  scale: 1.1; 
+}
+
+.pop-hover:active {
+  transition: scale 0.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  scale: 0.7;
+}
+
 .show-entry {
   animation: aparecerSuave 0.3s ease-out forwards;
 }
+
+
 
 .show-entry-text {
   animation: aparecerSuave 0.8s ease-out forwards;

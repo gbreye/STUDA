@@ -8,8 +8,12 @@ export function MainShell() {
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const { zoom } = useZoom();
+  //app padrão
   const appsArr = getCode();
 
+  const rawApps = localStorage.getItem("Apps");
+  const appsList = rawApps ? JSON.parse(rawApps) : [];
+  //modulos adicionados pelo usuario
 
   const windowRefs = useRef({});
 
@@ -42,8 +46,8 @@ export function MainShell() {
   const handlePointerMove = (ev) => {
     if (!isDragging) return;
     setPos((prevPos) => ({
-      x: prevPos.x + ev.movementX / zoom,
-      y: prevPos.y + ev.movementY / zoom,
+      x: prevPos.x + ev.movementX / zoom ,
+      y: prevPos.y + ev.movementY / zoom ,
     }));
   };
 
@@ -74,8 +78,13 @@ export function MainShell() {
         }}
         className="hover-lift d-flex align-items-center justify-content-center shadow-none"
       >
+        {/** isso é pra renderizar os apps padrão do aplicativo */}
         {appsArr.map((app) => (
         <Window windowName={app.name} onClose={handleClose} ref={setWindowRef(app.name)} color={app.color} html={app.html} js={app.js}></Window>
+        ))}
+        {/** isso é pra renderizar os apps adicionados pelo usuário */}
+        {appsList.map((app) => (
+          <Window windowName={app.name} onClose={handleClose} ref={setWindowRef(app.name)} color={app.color} html={app.html} js={app.js}></Window>
         ))}
       </div>
     </>

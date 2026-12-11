@@ -17,7 +17,9 @@ export default function Popup({ isOpen, onClose, Title, Type = "Primary", Conten
             >
                 <h1 className="bg-light fg-black fs-2 p-3 show-entry-text">{Title}</h1>
                 <p className="fg-black show-entry-text text-wrap">{Content}</p>
-                <button className="btn btn-primary show-entry-text" onClick={onClose}>Fechar</button>
+                <button className="btn btn-primary show-entry-text pop-hover" onClick={onClose}>
+                    Fechar
+                </button>
             </div>
         </div>
     );

@@ -6,6 +6,8 @@ const ZoomContext = createContext(null);
 
 export const ZoomProvider = ({ children }) => {
   const [zoom, setZoom] = useState(1);
+  if(zoom < 0.1) setZoom(0.1);
+  if(zoom > 2) setZoom(2);
   return (
     <ZoomContext.Provider value={{ zoom, setZoom }}>
       {children}

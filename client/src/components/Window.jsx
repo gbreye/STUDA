@@ -40,12 +40,12 @@ export function Window({ windowName, color, ref, onClose, html, js }) {
         </h4>
         <button
           type="button"
-          className="btn btn-danger rounded-pill d-flex align-items-center justify-content-center hover-lift"
+          className="btn btn-danger rounded-pill d-flex align-items-center justify-content-center pop-hover"
           onMouseDown={stopDrag}
           onPointerDown={stopDrag}
           onClick={() => onClose(windowName)}
         >
-          Fechar
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
       </div>
 
